@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese — AI & Digital Solutions Intern · DP World UAE</title>
+<style>
+  :root {
+    --teal: #00695C; --teal-light: #26A69A; --teal-pale: #E0F2F1; --teal-mid: #80CBC4;
+    --orange: #E65100; --white: #ffffff; --off-white: #F7FAFA; --text: #1a2626; --muted: #546E6E; --border: #D0E4E2;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--off-white); color: var(--text); line-height: 1.65; }
+  nav { position: fixed; top: 0; width: 100%; background: var(--teal); z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 60px; box-shadow: 0 2px 12px rgba(0,105,92,0.4); }
+  .nav-name { color: white; font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 1.8rem; }
+  .nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: white; }
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #00695C 0%, #004D40 60%, #00251A 100%); padding: 5rem 2rem 3rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(128,203,196,0.12) 0%, transparent 70%); }
+  .hero-inner { max-width: 820px; text-align: center; position: relative; z-index: 1; }
+  .hero-tag { display: inline-block; background: rgba(255,255,255,0.1); color: var(--teal-mid); border: 1px solid rgba(128,203,196,0.35); border-radius: 20px; padding: 0.3rem 1.1rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.4rem; font-weight: 600; }
+  .hero h1 { color: white; font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.12; margin-bottom: 0.8rem; }
+  .hero h1 span { color: var(--teal-mid); }
+  .hero-role { color: rgba(255,255,255,0.75); font-size: 1.1rem; margin-bottom: 0.5rem; letter-spacing: 0.03em; }
+  .hero-sub { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 2.4rem; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 2.6rem; }
+  .badge { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.88); border-radius: 6px; padding: 0.35rem 0.85rem; font-size: 0.78rem; font-weight: 500; }
+  .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: white; color: var(--teal); border: none; border-radius: 8px; padding: 0.75rem 1.8rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.3); }
+  .btn-outline { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 8px; padding: 0.75rem 1.8rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: border-color 0.15s, background 0.15s; }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.06); }
+  section { padding: 5rem 2rem; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-title { font-size: 1.7rem; font-weight: 800; color: var(--teal); margin-bottom: 0.4rem; padding-bottom: 0.6rem; border-bottom: 3px solid var(--teal-mid); display: inline-block; }
+  .section-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 2.4rem; }
+  .why-dp { background: white; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 2rem; }
+  .why-card { background: var(--teal-pale); border-radius: 12px; padding: 1.6rem; border-left: 4px solid var(--teal); }
+  .why-card h3 { color: var(--teal); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .why-card p { color: var(--text); font-size: 0.88rem; line-height: 1.6; }
+  .skills { background: var(--off-white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+  .skill-card { background: white; border-radius: 10px; padding: 1.3rem 1.5rem; border: 1px solid var(--border); transition: box-shadow 0.2s, transform 0.2s; }
+  .skill-card:hover { box-shadow: 0 4px 20px rgba(0,105,92,0.12); transform: translateY(-2px); }
+  .skill-label { font-size: 0.75rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .skill-tag { background: var(--teal-pale); color: var(--teal-light); border-radius: 4px; padding: 0.2rem 0.55rem; font-size: 0.76rem; font-weight: 500; }
+  .experience { background: white; }
+  .exp-item { margin-bottom: 2.4rem; padding-bottom: 2.4rem; border-bottom: 1px solid var(--border); }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+  .exp-title { font-size: 1.05rem; font-weight: 700; color: var(--teal); }
+  .exp-company { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .exp-date { font-size: 0.8rem; background: var(--teal-pale); color: var(--teal); border-radius: 20px; padding: 0.2rem 0.75rem; font-weight: 600; white-space: nowrap; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { padding: 0.25rem 0 0.25rem 1.2rem; font-size: 0.88rem; color: var(--text); position: relative; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--teal-mid); font-size: 0.8rem; }
+  .highlight-stat { display: inline-block; background: linear-gradient(135deg, var(--teal), var(--teal-light)); color: white; border-radius: 6px; padding: 0.15rem 0.6rem; font-weight: 700; font-size: 0.82rem; margin: 0 0.1rem; }
+  .values { background: var(--off-white); }
+  .values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+  .value-card { background: white; border-radius: 12px; padding: 1.5rem; border-top: 4px solid var(--teal); box-shadow: 0 2px 8px rgba(0,105,92,0.06); }
+  .value-name { font-size: 0.85rem; font-weight: 800; color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+  .value-body { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+  .programmes { background: white; }
+  .prog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.1rem; }
+  .prog-card { background: var(--teal); color: white; border-radius: 12px; padding: 1.4rem; text-align: center; transition: transform 0.2s; }
+  .prog-card:hover { transform: translateY(-3px); }
+  .prog-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .prog-name { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .prog-desc { font-size: 0.78rem; color: var(--teal-mid); line-height: 1.5; }
+  .profile { background: linear-gradient(135deg, var(--teal) 0%, #004D40 100%); color: white; }
+  .profile .section-title { color: white; border-color: var(--teal-mid); }
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 1.5rem; }
+  .profile-item { display: flex; gap: 1rem; }
+  .profile-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .profile-label { font-size: 0.75rem; text-transform: uppercase; color: var(--teal-mid); font-weight: 600; letter-spacing: 0.08em; }
+  .profile-value { font-size: 0.92rem; color: rgba(255,255,255,0.9); margin-top: 0.15rem; }
+  footer { background: #00251A; color: rgba(255,255,255,0.5); text-align: center; padding: 2rem; font-size: 0.8rem; }
+  footer strong { color: rgba(255,255,255,0.8); }
+  @media (max-width: 600px) { .why-grid, .profile-grid { grid-template-columns: 1fr; } nav { padding: 0 1.2rem; } .nav-links { gap: 1rem; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">George Varughese</div>
+  <div class="nav-links">
+    <a href="#why">Why DP World</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#values">Values</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Application Portfolio · DP World UAE · April 2026</div>
+    <h1>George <span>Varughese</span></h1>
+    <p class="hero-role">Intern — AI &amp; Digital Solutions</p>
+    <p class="hero-sub">DADAS · Group Internal Audit · Applied AI &amp; LLM Engineering · Jafza 17, Dubai</p>
+    <div class="hero-badges">
+      <span class="badge">AWS Certified Cloud Practitioner</span>
+      <span class="badge">Oxford ML Summer School · OxML 2025</span>
+      <span class="badge">McKinsey Forward Programme</span>
+      <span class="badge">HPAIR Harvard Delegate</span>
+      <span class="badge">MIT-Founded Startup · US Engineering Culture</span>
+      <span class="badge">UAE Residence Visa · May 2026 Start</span>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:georgevjr03@gmail.com" class="btn-primary">Contact George</a>
+      <a href="#experience" class="btn-outline">View Experience ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY DP WORLD -->
+<section class="why-dp" id="why">
+  <div class="container">
+    <div class="section-title">Why DP World</div>
+    <p class="section-sub">Genuine interest in applied AI at enterprise scale — not a job-search outcome</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <h3>AI Where the Stakes Are Real</h3>
+        <p>DP World is not an abstract employer. As someone based in Dubai, I have watched DP World evolve into one of the most ambitious trade-enabling and infrastructure technology organisations in the world. The Jebel Ali port, the JAFZA ecosystem, and DP World's global logistics footprint represent the kind of large-scale, high-stakes environment where AI-driven decision support creates genuine operational impact — not in demos, but on actual audit outcomes and trade flows.</p>
+      </div>
+      <div class="why-card">
+        <h3>DADAS: Applied AI with Accountability</h3>
+        <p>The DADAS team's mandate is exactly what drew me: Group Internal Audit actively building AI-native audit delivery using LLMs, AI agents, and governance frameworks. This is applied AI with accountability — the outputs meet audit-quality standards for governance, confidentiality, and reliability. That combination of ambitious AI engineering inside a responsible, enterprise-grade framework is precisely the environment I want to work in.</p>
+      </div>
+      <div class="why-card">
+        <h3>AI Governance as a Career Foundation</h3>
+        <p>Most AI roles at this career stage offer either pure development or pure research. DADAS offers something rarer: the opportunity to work at the intersection of AI capability and organisational accountability, inside one of the world's largest port operators. Learning how responsible AI governance is implemented at DP World's scale — from guardrail design to audit framework documentation — is exactly the foundation I want to build my career on.</p>
+      </div>
+      <div class="why-card">
+        <h3>The Right Team, the Right Moment</h3>
+        <p>The DADAS team is pushing the boundaries of how AI is applied inside internal audit — exploring, prototyping, and deploying real enterprise use cases using LangChain-compatible frameworks, LLMs, and automated workflows. This is not a team maintaining legacy systems; it is a team building the AI-native audit function of the future. I want to contribute to that build from day one, not observe it from the outside.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="section-title">Professional Experience</div>
+    <p class="section-sub">Production AI systems · LLM pipeline engineering · Government-sector deployment · Audit-grade documentation</p>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">AI Systems &amp; Automation Engineer</div>
+          <div class="exp-company">Reach Group · Dubai, UAE</div>
+        </div>
+        <div class="exp-date">May 2025 – Present</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Design, build, and maintain AI automation workflows and LLM-integrated data pipelines for UAE government-sector clients — including API orchestration, automated processing logic, and intelligent data transformation under zero-downtime production conditions</li>
+        <li>Engineer prompt-engineered pipelines and validation logic for live government systems, applying iterative testing and benchmarking cycles to continuously improve AI output quality and reliability</li>
+        <li>Administer SQL databases supporting <span class="highlight-stat">500+ active government records</span> with automated integrity and validation logic — ensuring consistent, auditable, and production-grade AI data outputs</li>
+        <li>Produce comprehensive AI governance documentation for every deployed system: SOPs, system architecture diagrams, data-flow records, and handover materials structured for independent use by client teams</li>
+        <li>Liaise directly with government-sector stakeholders to gather requirements and translate AI system behaviour into clear non-technical communication for senior audiences</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">AI Pipeline Remediation Lead (Sole Technical Lead)</div>
+          <div class="exp-company">Emdad Human Resources Company (Outsourced) · Riyadh, KSA (Remote)</div>
+        </div>
+        <div class="exp-date">Oct 2025 – Present</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Sole technical lead on a mission-critical government AI system failure: a live integration serving <span class="highlight-stat">500+ records</span> with a <span class="highlight-stat">15% data error rate</span>, zero documentation, and active production use — requiring full end-to-end LLM pipeline diagnosis and rebuild</li>
+        <li>Conducted complete root-cause analysis across three categories of transformation and integrity errors; rebuilt the AI validation and processing pipeline from scratch with full traceability across every change made</li>
+        <li>Reduced error rate from 15% to under 2% — a <span class="highlight-stat">7× improvement</span> — within 6 weeks while maintaining zero downtime: every test-fix-validate cycle documented, every result measured against baseline</li>
+        <li>Produced audit-grade post-incident documentation enabling the client AI ops team to independently maintain and extend the system: incident report, RCA, SOPs, architecture notes, and handover pack</li>
+        <li>Coordinated with Saudi IT operations personnel with professional discretion when handling sensitive government AI system configurations</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">AI Developer &amp; Technical Support Engineer</div>
+          <div class="exp-company">Maura (MIT-Founded AI Startup) · San Francisco, USA (Remote)</div>
+        </div>
+        <div class="exp-date">Aug 2023 – Jun 2024</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Built production Graph RAG systems from first principles inside a US-culture, MIT-heritage AI startup — full ownership of LLM pipeline design, prompt engineering strategy, and production deployment with no existing codebase</li>
+        <li>Designed, tested, and refined prompt engineering strategies for retrieval-augmented generation workflows; benchmarked LLM output quality across multiple model configurations and documented performance improvements systematically</li>
+        <li>Provided AI systems technical support for an iOS application integrating hardware sensors (ARKit) and cloud backend (Firebase) — diagnosing LLM integration faults, API connectivity issues, and performance degradation under load</li>
+        <li>Operated under US engineering culture: rigorous documentation standards, responsible AI practices, and structured problem-solving applied in a cross-timezone team spanning UAE, Sweden, and the USA</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-title">Core Skills</div>
+    <p class="section-sub">Technical and professional competencies directly mapped to the DADAS AI &amp; Digital Solutions role</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-label">AI &amp; LLMs</div>
+        <div class="skill-tags">
+          <span class="skill-tag">LLM integration</span>
+          <span class="skill-tag">Prompt engineering</span>
+          <span class="skill-tag">Graph RAG</span>
+          <span class="skill-tag">Generative AI (Oxford OxML 2025)</span>
+          <span class="skill-tag">AI agent design</span>
+          <span class="skill-tag">Automated workflows</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Frameworks &amp; APIs</div>
+        <div class="skill-tags">
+          <span class="skill-tag">LangChain concepts</span>
+          <span class="skill-tag">AutoGen concepts</span>
+          <span class="skill-tag">OpenAI/Anthropic APIs</span>
+          <span class="skill-tag">Firebase</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">SDK integration</span>
+          <span class="skill-tag">Postman</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Python &amp; Automation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python (production)</span>
+          <span class="skill-tag">API/SDK integration</span>
+          <span class="skill-tag">Data pipelines</span>
+          <span class="skill-tag">Validation logic</span>
+          <span class="skill-tag">Automation scripts</span>
+          <span class="skill-tag">Bash scripting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Cloud Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS Certified (EC2, VPC, IAM, S3)</span>
+          <span class="skill-tag">Azure concepts</span>
+          <span class="skill-tag">GCP awareness</span>
+          <span class="skill-tag">Docker (basics)</span>
+          <span class="skill-tag">Linux / Windows Server</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">AI Governance &amp; Audit</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Responsible AI principles</span>
+          <span class="skill-tag">Guardrail design</span>
+          <span class="skill-tag">Output quality benchmarking</span>
+          <span class="skill-tag">Audit documentation</span>
+          <span class="skill-tag">SOPs &amp; RCA reports</span>
+          <span class="skill-tag">Change traceability</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Communication &amp; Stakeholder</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Government-sector liaison</span>
+          <span class="skill-tag">Technical-to-non-technical</span>
+          <span class="skill-tag">Cross-timezone coordination</span>
+          <span class="skill-tag">Cross-functional teams</span>
+          <span class="skill-tag">JIRA ticketing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES ALIGNMENT -->
+<section class="values" id="values">
+  <div class="container">
+    <div class="section-title">Values Alignment</div>
+    <p class="section-sub">DP World's culture — demonstrated through live professional work and competitive programme selection</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-name">Innovation in Applied AI</div>
+        <div class="value-body">Built production Graph RAG systems and LLM pipelines from first principles at Maura — no codebase, full ownership. The DADAS mandate of exploring, prototyping, and deploying AI use cases in audit is exactly the kind of applied innovation I have been doing in production for two years.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-name">Responsible AI &amp; Governance</div>
+        <div class="value-body">Rebuilt a failed government AI pipeline with complete traceability, producing comprehensive audit documentation structured for independent use. Responsible AI is not a constraint — it is what makes AI outputs trustworthy enough for high-stakes enterprise environments.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-name">Excellence Under Pressure</div>
+        <div class="value-body">Accepted into Oxford ML School (OxML 2025), McKinsey Forward Programme, and HPAIR Harvard Delegate — each from thousands of global applicants. A 7× AI pipeline error rate improvement delivered in 6 weeks under live production conditions. These reflect a standard I hold myself to across everything.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-name">US Engineering Culture</div>
+        <div class="value-body">Direct experience inside Maura — a US-culture, MIT-heritage AI startup — with the documentation standards, engineering ownership mindset, and responsible development practices expected in organisations that build AI seriously. Rare for UAE-based candidates at this career stage.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-name">Integrity &amp; Audit Discipline</div>
+        <div class="value-body">Deployed alone into a live government AI system failure with zero documentation. Diagnosed accurately, fixed the root cause, and produced documentation so thorough the client team could operate the system independently. Every decision traceable. Every output explainable. Every change recorded.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-name">Cross-Domain Thinking</div>
+        <div class="value-body">Background spanning applied AI, cloud systems (AWS Certified), machine learning (Oxford), IT infrastructure, and data engineering. Cross-domain thinkers find AI use cases that specialists miss — directly valuable in a team prototyping new AI applications for audit delivery.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section class="programmes" id="programmes">
+  <div class="container">
+    <div class="section-title">Selective Programmes &amp; Certifications</div>
+    <p class="section-sub">Globally competitive selection — reflecting AI expertise, analytical rigour, and a consistent drive to perform at the highest level</p>
+    <div class="prog-grid">
+      <div class="prog-card">
+        <div class="prog-icon">🎓</div>
+        <div class="prog-name">Oxford ML Summer School</div>
+        <div class="prog-desc">University of Oxford — Generative AI &amp; Large Language Models (OxML 2025) — competitive global selection</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">☁️</div>
+        <div class="prog-name">AWS Cloud Practitioner</div>
+        <div class="prog-desc">Certified cloud infrastructure, AI deployment environments, networking, and IAM fundamentals</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">📊</div>
+        <div class="prog-name">McKinsey Forward Programme</div>
+        <div class="prog-desc">Global competitive selection — analytical problem-solving, structured decision frameworks, and operational thinking</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🏛️</div>
+        <div class="prog-name">HPAIR Harvard Delegate</div>
+        <div class="prog-desc">Harvard College Project for Asian &amp; International Relations — selected from thousands globally</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">💻</div>
+        <div class="prog-name">Meta Developer Certification</div>
+        <div class="prog-desc">Professional-grade software engineering and development standards</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="profile" id="contact">
+  <div class="container">
+    <div class="section-title">Candidate Profile</div>
+    <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; margin-bottom:1.5rem;">Available May 2026 · UAE-based · B.Tech Computer Science &amp; Engineering · IIIT Kottayam 2021–2025</p>
+    <div class="profile-grid">
+      <div class="profile-item">
+        <div class="profile-icon">📞</div>
+        <div><div class="profile-label">Phone</div><div class="profile-value">+971 50 938 2514</div></div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">✉️</div>
+        <div><div class="profile-label">Email</div><div class="profile-value">georgevjr03@gmail.com</div></div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">📍</div>
+        <div><div class="profile-label">Location</div><div class="profile-value">Dubai, UAE</div></div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">🪪</div>
+        <div><div class="profile-label">Visa Status</div><div class="profile-value">Valid UAE Residence Visa — Available May 2026</div></div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">🚗</div>
+        <div><div class="profile-label">Driving</div><div class="profile-value">Valid UAE Driving License</div></div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">🌐</div>
+        <div><div class="profile-label">Languages</div><div class="profile-value">English · Hindi · Malayalam · Arabic (Basic)</div></div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">🎓</div>
+        <div><div class="profile-label">Education</div><div class="profile-value">B.Tech Computer Science &amp; Engineering · IIIT Kottayam · 2021–2025</div></div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">🔒</div>
+        <div><div class="profile-label">Background Check</div><div class="profile-value">No criminal record · Background check ready · Nationality: Indian</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>George Varughese</strong> · AI &amp; Digital Solutions Intern Application · DP World UAE · April 2026<br>
+  <span style="margin-top:0.4rem; display:inline-block;">B.Tech CSE · AWS Certified · Oxford ML School · McKinsey Forward · HPAIR Harvard Delegate · MIT-Founded Startup Experience</span>
+</footer>
+
+</body>
+</html>
